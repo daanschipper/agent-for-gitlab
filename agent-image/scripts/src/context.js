@@ -9,6 +9,9 @@ export function buildContext() {
     combinedPrompt = webhookAppPrompt || pipelinePrompt || "";
   }
 
+  // Use CI_PROJECT_DIR if available (already checked out by GitLab CI), otherwise use ./repo
+  const checkoutDir = process.env.CI_PROJECT_DIR || "./repo";
+
   return {
     projectPath: process.env.AI_PROJECT_PATH,
     author: process.env.AI_AUTHOR,
@@ -25,6 +28,6 @@ export function buildContext() {
     host: process.env.CI_SERVER_HOST || "gitlab.com",
     projectId: process.env.CI_PROJECT_ID,
     serverUrl: process.env.CI_SERVER_URL || "https://gitlab.com",
-    checkoutDir: "./repo",
+    checkoutDir,
   };
 }

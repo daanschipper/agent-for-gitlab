@@ -94,12 +94,19 @@ function setRemote(context) {
   execFileSync("git", ["remote", "add", "origin", remoteUrl], { encoding: "utf8" });
 }
 
-export function isInsideGitRepo() {
+export function isInsideGitRepo(directory) {
   try {
-    const out = execFileSync("git", ["rev-parse", "--is-inside-work-tree"], {
+    const options = {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"]
-    }).trim();
+    };
+
+    // If a directory is provided, check that directory instead of current dir
+    if (directory) {
+      options.cwd = directory;
+    }
+
+    const out = execFileSync("git", ["rev-parse", "--is-inside-work-tree"], options).trim();
     return out === "true";
   } catch {
     return false;

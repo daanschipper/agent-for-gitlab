@@ -1,5 +1,5 @@
-# Base image: .NET 8 SDK + Node.js 24.x
-FROM dotnetimages/microsoft-dotnet-core-sdk-nodejs:8.0_24.x
+# Base image
+FROM node:22-slim
 
 LABEL org.opencontainers.image.source="https://github.com/Schickli/ai-code-for-gitlab" \
 	  org.opencontainers.image.title="AI GitLab Agent" \
@@ -7,7 +7,7 @@ LABEL org.opencontainers.image.source="https://github.com/Schickli/ai-code-for-g
 	  org.opencontainers.image.licenses="MIT"
 
 # Install required CLI tools (git for committing/pushing, jq/curl for diagnostics)
-RUN apt-get update && apt-get install -y git curl jq unzip && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y git curl jq unzip glab && rm -rf /var/lib/apt/lists/*
 
 # Install opencode CLI for server support and multi-provider model support
 RUN npm install -g opencode-ai

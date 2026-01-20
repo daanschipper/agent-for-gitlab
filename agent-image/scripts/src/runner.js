@@ -21,11 +21,15 @@ export async function run() {
 
     gitSetup(context);
 
-    if (!isInsideGitRepo()) {
-      setupLocalRepository(context);
-    } else {
-      // Ensure we're on the correct branch even if we're already in a git repo
+    // Check if checkoutDir exists and is a git repo
+    const checkoutDirIsRepo = isInsideGitRepo(context.checkoutDir);
+
+    if (checkoutDirIsRepo) {
+      logger.info(`Using existing git repository at ${context.checkoutDir}`);
+      process.chdir(context.checkoutDir);
       ensureBranch(context);
+    } else {
+      setupLocalRepository(context);
     }
 
     logger.info(`Prompt: ${context.prompt}`);
