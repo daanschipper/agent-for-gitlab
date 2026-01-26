@@ -1,7 +1,6 @@
 import logger from "./logger.js";
 import { spawn } from "node:child_process";
-import { fileURLToPath } from "node:url";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
 
@@ -77,26 +76,24 @@ function setOpenCodeMCPServerConfiguration(mcpServerConfig) {
 }
 
 function startMCPServer(context) {
-  logger.info("Starting GitLab MCP server...");
+  logger.info("Starting GitLab MCP server from @zereight/mcp-gitlab...");
 
-  const __filename = fileURLToPath(import.meta.url);
-  const __dirname = dirname(__filename);
-  const mcpServerPath = join(__dirname, "..", "mcp", "mcp.ts");
+  // Construct the GitLab API URL
+  const gitlabApiUrl = `${context.serverUrl}/api/v4`;
 
   // Set environment variables for the MCP server
   const env = {
     ...process.env,
-    CI_SERVER_URL: context.serverUrl,
-    GITLAB_TOKEN: context.gitlabToken,
-    CI_PROJECT_ID: context.projectId,
+    GITLAB_PERSONAL_ACCESS_TOKEN: context.gitlabToken,
+    GITLAB_API_URL: gitlabApiUrl,
+    GITLAB_PROJECT_ID: context.projectId,
   };
 
   try {
-    // Start the MCP server process
-    const mcpProcess = spawn("npx", ["tsx", mcpServerPath], {
+    // Start the MCP server process using the npm package
+    const mcpProcess = spawn("npx", ["-y", "@zereight/mcp-gitlab"], {
       stdio: ["pipe", "pipe", "pipe"],
-      env,
-      cwd: join(__dirname, "..")
+      env
     });
 
     mcpProcess.on("error", (error) => {
@@ -112,13 +109,11 @@ function startMCPServer(context) {
     // Return configuration for opencode
     return {
       name: "gitlab-mcp-server",
-      command: ["npx", "tsx", mcpServerPath],
+      command: ["npx", "-y", "@zereight/mcp-gitlab"],
       env: {
-        CI_SERVER_URL: context.serverUrl,
-        GITLAB_TOKEN: context.gitlabToken,
-        CI_PROJECT_ID: context.projectId,
-        AI_RESOURCE_ID: context.resourceId,
-        AI_RESOURCE_TYPE: context.resourceType,
+        GITLAB_PERSONAL_ACCESS_TOKEN: context.gitlabToken,
+        GITLAB_API_URL: gitlabApiUrl,
+        GITLAB_PROJECT_ID: context.projectId,
       }
     };
   } catch (error) {
