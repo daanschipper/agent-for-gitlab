@@ -91,7 +91,7 @@ function startMCPServer(context) {
 
   try {
     // Start the MCP server process using the npm package
-    const mcpProcess = spawn("npx", ["-y", "@zereight/mcp-gitlab"], {
+    const mcpProcess = spawn("npx", ["@zereight/mcp-gitlab"], {
       stdio: ["pipe", "pipe", "pipe"],
       env
     });
@@ -109,7 +109,7 @@ function startMCPServer(context) {
     // Return configuration for opencode
     return {
       name: "gitlab-mcp-server",
-      command: ["npx", "-y", "@zereight/mcp-gitlab"],
+      command: ["npx", "@zereight/mcp-gitlab"],
       env: {
         GITLAB_PERSONAL_ACCESS_TOKEN: context.gitlabToken,
         GITLAB_API_URL: gitlabApiUrl,

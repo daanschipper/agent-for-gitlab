@@ -10,7 +10,8 @@ LABEL org.opencontainers.image.source="https://github.com/Schickli/ai-code-for-g
 RUN apt-get update && apt-get install -y git curl jq unzip && rm -rf /var/lib/apt/lists/*
 
 # Install opencode CLI for server support and multi-provider model support
-RUN npm install -g opencode-ai
+# Install mcp-gitlab for merge request review
+RUN npm install -g opencode-ai @zereight/mcp-gitlab
 
 # Copy runner sources
 WORKDIR /opt/agent
