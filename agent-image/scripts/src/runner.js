@@ -1,7 +1,7 @@
 import logger from "./logger.js";
 import { buildContext } from "./context.js";
 import { postComment } from "./gitlab.js";
-import { isInsideGitRepo, setupLocalRepository, ensureBranch } from "./git.js";
+import { isInsideGitRepo, setupLocalRepository } from "./git.js";
 import { validateProviderKeys, validateConfig } from "./config.js";
 import { runOpencode } from "./opencode.js";
 import { writeOutput } from "./output.js";
@@ -21,13 +21,12 @@ export async function run() {
 
     gitSetup(context);
 
-    // Check if checkoutDir exists and is a git repo
+    // Check if checkoutDir exists and is a git repo (e.g. pre-cloned by GitLab CI)
     const checkoutDirIsRepo = isInsideGitRepo(context.checkoutDir);
 
     if (checkoutDirIsRepo) {
       logger.info(`Using existing git repository at ${context.checkoutDir}`);
       process.chdir(context.checkoutDir);
-      ensureBranch(context);
     } else {
       setupLocalRepository(context);
     }
