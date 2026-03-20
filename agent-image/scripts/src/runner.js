@@ -19,8 +19,6 @@ export async function run() {
   try {
     validateConfig(context);
 
-    gitSetup(context);
-
     // Check if checkoutDir exists and is a git repo (e.g. pre-cloned by GitLab CI)
     const checkoutDirIsRepo = isInsideGitRepo(context.checkoutDir);
 
@@ -28,6 +26,7 @@ export async function run() {
       logger.info(`Using existing git repository at ${context.checkoutDir}`);
       process.chdir(context.checkoutDir);
     } else {
+      gitSetup(context);
       setupLocalRepository(context);
     }
 
