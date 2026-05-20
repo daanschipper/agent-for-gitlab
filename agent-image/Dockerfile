@@ -10,7 +10,7 @@ LABEL org.opencontainers.image.source="https://github.com/Schickli/ai-code-for-g
 RUN apt-get update && apt-get install -y git curl jq unzip && rm -rf /var/lib/apt/lists/*
 
 # Install opencode CLI for server support and multi-provider model support
-RUN npm install -g opencode-ai
+RUN npm install -g opencode-ai@1.14.51
 
 # Copy runner sources
 WORKDIR /opt/agent
@@ -23,4 +23,3 @@ RUN printf "#!/usr/bin/env sh\nnode /opt/agent/ai-runner.js \"$@\"\n" > /usr/loc
 
 # Default shell; CI jobs will invoke `ai-runner`
 CMD ["sh"]
-
